@@ -1,272 +1,359 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ebtisam Alshehri | My Portfolio</title>
-    <style>
-        /* --- 1. GLOBAL PIXEL STYLE --- */
-        body {
-            /* Your Custom Background */
-            background-color: #E0F7FA;
-            background-image:  url('assets/bg.png'); /* Ensure this file exists!  */
-            background-repeat: repeat;
-            font-family: 'Courier New', Courier, monospace;
-            margin: 0;
-            padding:  0;
-            color: #333;
-            scroll-behavior: smooth; /* Makes the "Jump" smooth */
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ebtisam Alshehri</title>
+<meta name="claude:search" content="Personal portfolio website of a machine learning researcher, drawn as a pixel-art Y2K sky city with chrome capsules, pink glass and a flying character. Covers bio, news, research experience on a timeline, projects and teaching.">
+<meta name="description" content="Ebtisam Alshehri, ML researcher at KAUST, MIT, and the Broad Institute of MIT and Harvard. AI safety, alignment and human-centered AI.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 7' shape-rendering='crispEdges'%3E%3Cpath fill='%23f552cf' d='M3 0h1v2h1v1h2v1H5v1H4v2H3V5H2V4H0V3h2V2h1z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,500;0,700;1,500&family=Jersey+15&family=Audiowide&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light;
+  --ink:#1b1f5e; --night:#1a1c57; --peri:#5566d2; --sky:#8fd6f5;
+  --chrome:#f3f5ff; --steel:#b7c1ee; --pink:#ff8de6; --hot:#f552cf; --lime:#b4f03a; --holo:#8af6f2; --link:#a80d78;
+  --y2k:Audiowide,"Jersey 15",sans-serif;
+  --px:"Jersey 15","Courier New",monospace;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--night);color:var(--ink);font:500 17px/1.6 "Chakra Petch","Trebuchet MS",sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+h1,h2,h3{font-family:var(--px);font-weight:400;line-height:1;margin:0;text-wrap:balance}
+h2{font-size:clamp(44px,6vw,68px);margin-bottom:clamp(24px,3vw,40px)}
+h3{font-size:32px}
+p{margin:0;max-width:66ch}
+a{color:var(--link);text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:4px solid var(--lime);outline-offset:-4px}
+.star{width:16px;height:16px;fill:currentColor;shape-rendering:crispEdges;flex:none}
 
-        /* --- 2. NAVIGATION BAR (Sticky at top) --- */
-        nav {
-            background: #0277BD;
-            padding: 15px;
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            text-align: center;
-            border-bottom: 4px solid #01579B;
-        }
-        nav a {
-            color: white;
-            text-decoration: none;
-            font-weight: bold;
-            font-size: 18px;
-            margin: 0 15px;
-            text-transform: uppercase;
-        }
-        nav a:hover {
-            color: #E1F5FE;
-            text-shadow: 2px 2px 0px #000;
-        }
+/* Stepped pixel corners. --p is the size of one "pixel". */
+.pix,.pod,.pod>div,.btn{--p:4px;clip-path:polygon(
+  0 calc(5*var(--p)),var(--p) calc(5*var(--p)),var(--p) calc(3*var(--p)),calc(2*var(--p)) calc(3*var(--p)),calc(2*var(--p)) calc(2*var(--p)),calc(3*var(--p)) calc(2*var(--p)),calc(3*var(--p)) var(--p),calc(5*var(--p)) var(--p),calc(5*var(--p)) 0,
+  calc(100% - 5*var(--p)) 0,calc(100% - 5*var(--p)) var(--p),calc(100% - 3*var(--p)) var(--p),calc(100% - 3*var(--p)) calc(2*var(--p)),calc(100% - 2*var(--p)) calc(2*var(--p)),calc(100% - 2*var(--p)) calc(3*var(--p)),calc(100% - var(--p)) calc(3*var(--p)),calc(100% - var(--p)) calc(5*var(--p)),100% calc(5*var(--p)),
+  100% calc(100% - 5*var(--p)),calc(100% - var(--p)) calc(100% - 5*var(--p)),calc(100% - var(--p)) calc(100% - 3*var(--p)),calc(100% - 2*var(--p)) calc(100% - 3*var(--p)),calc(100% - 2*var(--p)) calc(100% - 2*var(--p)),calc(100% - 3*var(--p)) calc(100% - 2*var(--p)),calc(100% - 3*var(--p)) calc(100% - var(--p)),calc(100% - 5*var(--p)) calc(100% - var(--p)),calc(100% - 5*var(--p)) 100%,
+  calc(5*var(--p)) 100%,calc(5*var(--p)) calc(100% - var(--p)),calc(3*var(--p)) calc(100% - var(--p)),calc(3*var(--p)) calc(100% - 2*var(--p)),calc(2*var(--p)) calc(100% - 2*var(--p)),calc(2*var(--p)) calc(100% - 3*var(--p)),var(--p) calc(100% - 3*var(--p)),var(--p) calc(100% - 5*var(--p)),0 calc(100% - 5*var(--p)))}
+/* A chrome capsule, like the buildings in the sky */
+.pod{background:var(--ink);padding:4px}
+.pod>div{height:100%;background:var(--chrome);box-shadow:inset 0 8px #fff,inset 0 -12px var(--steel),inset -8px 0 #d9dffa;padding:clamp(22px,3vw,38px);padding-bottom:calc(clamp(22px,3vw,38px) + 12px)}
+.glass{--c:var(--pink);background:linear-gradient(115deg,#fff0 0 22%,#fff7 22% 31%,#fff0 31% 35%,#fff7 35% 38%,#fff0 38%),var(--c);border:4px solid var(--ink)}
+.btn{--p:3px;display:inline-flex;align-items:center;min-height:48px;padding:6px 22px;background:var(--ink);color:#fff;font:400 23px var(--px);text-decoration:none}
+.btn:hover{background:var(--link)}
+.btn.alt{background:var(--lime);color:var(--ink)}
+.btn.alt:hover{background:#fff}
 
-        /* --- 3. MAIN CONTAINER --- */
-        .container {
-            max-width: 800px;
-            margin: 40px auto;
-            position: relative;
-        }
+/* Navigation */
+nav{position:sticky;top:0;z-index:9;display:flex;align-items:stretch;justify-content:space-between;padding-inline:max(4vw,8px);background:linear-gradient(#fff 0 8px,#e3e8fd 8px 60%,var(--steel) 60%);border-bottom:4px solid var(--ink)}
+nav a{display:flex;align-items:center;gap:8px;min-height:56px;padding:0 16px;color:var(--ink);font:400 24px var(--px);text-decoration:none}
+nav a:hover,nav a[aria-current]{background:var(--pink)}
+nav div{display:flex}
 
-        /* --- 4. FLYING CHARACTER (Your Custom Settings) --- */
-        .flying-char {
-            position: absolute;
-            width: 350px;       /* Bigger size (was 250px) */
-            top: -80px;         /* Moved further up */
-            left: -400px;       /* Start further off-screen */
-            z-index: 10;
-            animation: flyIn 3s ease-out forwards, float 3s ease-in-out infinite;
-        }
+/* Hero */
+.hero{position:relative;flex-direction:column;justify-content:flex-end;gap:24px;height:clamp(600px,88svh,860px);overflow:hidden;background:var(--peri);display:flex;align-items:flex-start;padding:0 max(4vw,16px) clamp(36px,6vh,64px)}
+.hero>.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 24%}
+.sign{position:relative;width:min(470px,100%)}
+.welcome{position:relative;width:min(430px,88%);height:auto;margin-left:4px;overflow:visible}
+.welcome text{font:400 64px var(--y2k);stroke-linejoin:round;paint-order:stroke}
+.sign>div{padding:16px 16px 30px}
+.sign .glass{padding:12px 18px}
+h1{font-size:clamp(36px,3.6vw,46px);line-height:1}
+.sign p{margin:12px 4px 14px;font-size:16px;line-height:1.45}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+.fly{position:absolute;top:17%;right:9%;width:clamp(210px,25vw,350px);padding:0;border:0;background:none;cursor:pointer;animation:in 2.4s cubic-bezier(.2,.8,.3,1) backwards}
+.fly img{width:100%;animation:bob 3s steps(6) infinite alternate}
+.fly.zoom{animation:zoom 1.8s}
+@keyframes in{from{transform:translateX(-110vw)}}
+@keyframes bob{to{transform:translateY(-20px)}}
+@keyframes zoom{0%{transform:none}49.9%{transform:translateX(60vw)}50%{transform:translateX(-120vw)}100%{transform:none}}
 
-        @keyframes flyIn {
-            0%   { left: -400px; }
-            100% { left: 65%; transform: translateX(-50%); } /* Moved further right from 50% to 65% */
-        }
-        @keyframes float {
-            0%   { margin-top: 0px; }
-            50%  { margin-top: -20px; }
-            100% { margin-top: 0px; }
-        }
+/* Hologram quote bubble */
+.quote{position:absolute;z-index:3;left:0;top:0;width:min(350px,calc(100% - 32px));padding:4px;background:var(--holo);pointer-events:none;visibility:hidden;opacity:0;transition:opacity .3s steps(4),visibility 0s .3s}
+.quote.on{visibility:visible;opacity:1;transition:opacity .3s steps(4)}
+.quote>div{padding:18px 22px 20px;background:repeating-linear-gradient(#8af6f214 0 4px,#0000 4px 8px),var(--night);color:#fff}
+.quote p{font:400 25px/1.15 var(--px);text-wrap:balance}
+.quote cite{display:block;margin-top:10px;font-size:15px;font-style:normal;color:var(--holo)}
 
-        /* --- 5. SECTIONS (The "Cards") --- */
-        .pixel-card {
-            background: white;
-            border: 4px solid #0277BD;
-            box-shadow: 8px 8px 0px #81D4FA;
-            padding: 40px;
-            margin-bottom: 50px; /* Space between sections */
-            scroll-margin-top: 100px; /* Fixes sticky header overlap */
-        }
+/* Full-width bands with a dithered edge */
+.band{position:relative;padding:clamp(60px,8vw,104px) max(4vw,16px)}
+.band>*{max-width:1200px;margin-inline:auto}
+.band::before{content:"";position:absolute;left:0;right:0;top:-24px;height:24px;max-width:none;pointer-events:none;
+  background:conic-gradient(var(--b) 25%,#0000 0) 0 0/16px 16px repeat-x,repeating-conic-gradient(var(--b) 0 25%,#0000 0 50%) 0 8px/16px 16px repeat-x}
+.band{background:var(--b)}
 
-        h1 { color: #0277BD; text-transform: uppercase; margin-top: 0; border-bottom: 4px solid #0277BD; display: inline-block;}
-        h2 { background: #B3E5FC; display: inline-block; padding: 5px 10px; border: 2px solid #0277BD; margin-top: 0; }
-        
-        /* Specific Styles for Lists */
-        .exp-item { margin-bottom: 20px; border-bottom: 2px dashed #ddd; padding-bottom: 10px; }
-        .date { float: right; font-weight: bold; color: #0277BD; }
-        
-        /* Grid for Projects */
-        .project-grid { display: flex; gap: 20px; flex-wrap: wrap; }
-        .project-card { border: 2px solid #333; padding: 10px; background: #fafafa; flex: 1 1 300px;}
-        .project-img { width: 100%; height: 150px; object-fit: cover; background: #ddd; border: 2px solid #333; margin-bottom: 10px;}
+/* About */
+#about{--b:var(--peri)}
+#about h2,#news h2{color:#fff}
+#news{--b:var(--peri)}
+.cols{columns:2;column-gap:44px;margin-top:16px}.cols p{break-inside:avoid;margin-bottom:16px}.cols p:last-child{margin:0}
+.bio .hi{color:var(--link);font:400 25px/1.25 var(--y2k)}
+ul{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:16px}
+.pts li{display:grid;grid-template-columns:20px 1fr;gap:12px}
+.pts .star{width:20px;height:20px;margin-top:4px;color:var(--hot)}
+.focus{margin-top:28px}.focus .pts{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 40px}
+.news ol{list-style:none;margin:0;padding:0}
+.news li{display:grid;grid-template-columns:140px 1fr;gap:16px;padding:13px 0}
+.news li+li{border-top:4px dotted var(--steel)}
+.news time{font:400 24px/1.35 var(--px);color:var(--link)}
 
-        /* --- 6. FOOTER CREDITS --- */
-        footer {
-            background: #0277BD;
-            color: white;
-            text-align: center;
-            padding: 20px;
-            margin-top: 40px;
-            border-top: 4px solid #01579B;
-        }
-        footer p {
-            margin: 5px 0;
-            font-size: 14px;
-        }
-        footer a {
-            color: #E1F5FE;
-            text-decoration: none;
-            font-weight: bold;
-        }
-        footer a:hover {
-            color: #B3E5FC;
-        }
+/* Experience: hologram timeline */
+#experience{--b:var(--night);color:#e9ecff}
+#experience h2{color:var(--holo)}
+.job,.axis{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px;align-items:center}
+.job{padding:26px 0;border-top:4px dotted #5566d2}
+.job h3{color:#fff}
+.job i{color:var(--pink)}
+.job p{margin-top:8px}
+.track{position:relative;height:64px;background:repeating-linear-gradient(90deg,#8af6f21f 0 4px,#0000 4px 16px);border:4px solid #8af6f255}
+.bar{position:absolute;inset-block:6px;left:calc(var(--s)/var(--n)*100%);width:calc((var(--e) - var(--s))/var(--n)*100%);background:repeating-linear-gradient(90deg,#0000 0 12px,var(--night) 12px 16px),var(--c)}
+.when{display:block;font:400 23px/1.3 var(--px);color:var(--holo);margin-bottom:8px}
+.axis{font:400 22px var(--px);color:var(--holo);padding-bottom:14px}
+.axis div{position:relative;height:24px}
+.axis span{position:absolute;left:calc(var(--s)/var(--n)*100%)}
+.axis span:last-child{left:auto;right:0}
 
-    </style>
+/* Projects */
+#projects{--b:var(--sky)}
+.lead{margin-bottom:28px}
+.lead>div{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,52px);align-items:center}
+.lead h3{font-size:clamp(34px,3.9vw,48px)}
+.tag{display:inline-block;margin-bottom:14px;padding:3px 12px;background:var(--lime);border:3px solid var(--ink);font:400 20px/1.4 var(--px)}
+.pods p{margin-top:14px}
+.meter{background:var(--night);color:#fff;padding:clamp(20px,2.6vw,32px)}
+.meter div+div{margin-top:24px}
+.meter b{display:flex;justify-content:space-between;align-items:baseline;font:400 26px var(--px)}
+.meter strong{font:400 clamp(54px,6.4vw,76px)/1 var(--px);color:var(--c)}
+.meter span{display:block;height:34px;margin-top:8px;background:repeating-linear-gradient(90deg,#0000 0 12px,var(--night) 12px 16px),linear-gradient(90deg,var(--c) var(--w),#4450a8 0)}
+.meter p{margin-top:20px;font-size:15px;color:#cfd6ff}
+.pods{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.pods .lead{grid-column:1/-1;margin:0}
+.shot{display:block;margin-bottom:22px;border:4px solid var(--ink);background:#fff}
+.shot img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.shot.fit img{object-fit:contain;padding:8px}
+
+/* Teaching */
+#teaching{--b:var(--pink)}
+.class{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.class .pod>div{padding:16px 16px 40px}
+.class .glass{padding:20px 20px 18px}
+.class h3{font-size:34px}
+.class time{font:400 23px var(--px)}
+.class i,.class p{display:block;margin:14px 8px 0}
+.class p{margin-top:6px}
+
+/* Footer */
+footer{--b:var(--night);color:#e9ecff}
+footer .end{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:32px}
+footer h2{color:#fff;margin-bottom:20px}
+footer small{font-size:15px;line-height:1.7}
+.spark{position:fixed;width:16px;height:16px;color:#fff;pointer-events:none;z-index:8;animation:pop .6s steps(4) forwards}
+@keyframes pop{to{transform:translateY(22px) scale(.2);opacity:0}}
+
+@media(max-width:820px){
+  .cols{columns:1}
+  .lead>div,.pods,.class,.focus .pts{grid-template-columns:minmax(0,1fr)}
+  .job,.axis{grid-template-columns:minmax(0,1fr);gap:16px}
+  .axis>:first-child{display:none}
+}
+@media(max-width:620px){
+  nav{padding:0}nav>a{display:none}nav div{width:100%;justify-content:space-between}
+  nav a{padding:0 7px;font-size:17px;min-height:52px}
+  .hero{height:auto;min-height:min(88svh,760px);padding-top:190px}
+  .btn{padding-inline:16px}
+  .hero>.bg{object-position:72% 0}
+  .fly{top:28px;right:8%;width:min(56vw,230px)}
+  .news li{grid-template-columns:1fr;gap:0}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.fly,.fly img,.spark{animation:none!important}.quote,.quote.on{transition:none}}
+</style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="s" viewBox="0 0 7 7"><path d="M3 0h1v2h1v1h2v1H5v1H4v2H3V5H2V4H0V3h2V2h1z"/></symbol></svg>
 
-    <nav>
-        <a href="#about">About & News</a>
-        <a href="#experience">Research Experience</a>
-        <a href="#projects">Projects</a>
-        <a href="#teaching">Teaching</a>
-    </nav>
+<nav aria-label="Main">
+  <a href="#top"><svg class="star"><use href="#s"/></svg>Ebtisam Alshehri</a>
+  <div><a href="#about">About</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#news">News</a><a href="#teaching">Teaching</a></div>
+</nav>
 
-    <div class="container">
-        
-        <img src="assets/char.png" class="flying-char">
+<header class="hero" id="top">
+  <img class="bg" src="assets/sky.webp" alt="" fetchpriority="high">
+  <button class="fly" type="button" aria-label="Send Ebtisam and the beaver on a lap around the sky and get a quote"><img src="assets/ebtisam.webp" alt="Pixel-art Ebtisam flying through the sky with a beaver"></button>
+  <div class="quote pix" aria-live="polite"><div class="pix"><p></p><cite></cite></div></div>
+  <svg class="welcome" viewBox="0 0 430 150" role="img" aria-label="Welcome to my World!">
+    <defs><linearGradient id="chrome" x1="0" y1="0" x2="0" y2="1"><stop offset=".12" stop-color="#fff"/><stop offset=".5" stop-color="#a9dcff"/><stop offset=".52" stop-color="#6f7fe6"/><stop offset=".72" stop-color="#ffb3ee"/><stop offset=".9" stop-color="#fff"/></linearGradient></defs>
+    <g aria-hidden="true">
+      <g transform="translate(5 6)" fill="#f552cf" stroke="#1b1f5e" stroke-width="13"><text x="4" y="60">Welcome to</text><text x="4" y="132">my World!</text></g>
+      <g transform="translate(5 6)" fill="#f552cf" stroke="#f552cf" stroke-width="6"><text x="4" y="60">Welcome to</text><text x="4" y="132">my World!</text></g>
+      <g fill="url(#chrome)" stroke="#1b1f5e" stroke-width="8"><text x="4" y="60">Welcome to</text><text x="4" y="132">my World!</text></g>
+      <use href="#s" x="372" y="84" width="42" height="42" fill="#fff"/><use href="#s" x="412" y="72" width="20" height="20" fill="#b4f03a"/>
+    </g>
+  </svg>
+  <div class="pod sign"><div>
+    <div class="glass"><h1>Ebtisam Alshehri</h1></div>
+    <p><b>ML Researcher @ KAUST, MIT, &amp; Broad Institute of MIT and Harvard</b></p>
+    <div class="row"><a class="btn" href="#projects">See my research</a><a class="btn alt" href="mailto:ebtisams@mit.edu">Email me</a></div>
+  </div></div>
+</header>
 
-        <div id="about" class="pixel-card">
-            <h1>Ebtisam Alshehri</h1>
-            <p><b>ML Researcher @ KAUST, MIT, & Broad Institute of MIT and Harvard</b></p>
-            <p>Hi, I'm Ebtisam, and welcome to my World!</p>
-            <p> I an AI researcher at King Abdullah University of Science and Technology (KAUST). I'm part of the Center of Excellence for Generative AI, Image and Understanding Video Lab (IVUL) supervised by <a href="http://bernardghanem.com/" style="color:#E91E63"> Prof.Bernard Ghanem</a> focusing on post-training AI safety. I am also affiliated with the Decentralized Information group at MIT CSAIL, where I have published work on reducing memory usage during LLM fine-tuning under the supervision of <a href="https://www.csail.mit.edu/person/lalana-kagal" style="color:#E91E63">Dr. Lalana Kagal</a>! 
-                I'm also conducting research at the Broad Institute of MIT and Harvard, Data Sciences Platform (DSP) at <a href="https://cellarium.ai" style="color:#E91E63">Cellarium AI Lab</a>, under the supervision of <a href="https://brain.broadinstitute.org/team/mehrtash_babadi/" style="color:#E91E63">Dr. Mehrtash Babadi</a> and <a href="https://www.broadinstitute.org/bios/stephen-fleming" style="color:#E91E63">Dr. Stephen Fleming</a>. I'm dedicated to building meaningful, human-centered AI that leaves a positive impact on the world.</p>
-            <p>👉 <a href="mailto:ebtisams@mit.edu" style="color:#E91E63">Email</a></p>
+<main>
+<section class="band" id="about">
+  <h2>About me</h2>
+  <div class="pod bio"><div>
+      <p class="hi">Hi, I'm Ebtisam!</p>
+      <div class="cols">
+      <p>I'm an AI researcher at King Abdullah University of Science and Technology (KAUST). I'm part of the Center of Excellence for Generative AI and the Image and Video Understanding Lab (IVUL), supervised by <a href="http://bernardghanem.com/">Prof. Bernard Ghanem</a>, focusing on post-training AI safety.</p>
+      <p>I am also affiliated with the Decentralized Information Group at MIT CSAIL, where I have published work on reducing memory usage during LLM fine-tuning under the supervision of <a href="https://www.csail.mit.edu/person/lalana-kagal">Dr. Lalana Kagal</a>.</p>
+      <p>I'm also conducting research at the Broad Institute of MIT and Harvard, Data Sciences Platform (DSP), at <a href="https://cellarium.ai">Cellarium AI Lab</a>, under the supervision of <a href="https://brain.broadinstitute.org/team/mehrtash_babadi/">Dr. Mehrtash Babadi</a> and <a href="https://www.broadinstitute.org/bios/stephen-fleming">Dr. Stephen Fleming</a>.</p>
+      <p>I'm dedicated to building meaningful, human-centered AI that leaves a positive impact on the world.</p>
+      </div>
+  </div></div>
+    <div class="pod focus"><div>
+      <h3>Research interests</h3>
+      <ul class="pts">
+        <li><svg class="star" aria-hidden="true"><use href="#s"/></svg><span><b>AI Safety &amp; Alignment:</b> Developing robust, aligned language and multimodal models that remain safe across adaptation and long interactions.</span></li>
+        <li><svg class="star" aria-hidden="true"><use href="#s"/></svg><span><b>Human-Centered AI:</b> Designing inclusive AI systems that support human wellbeing while preserving agency and identity.</span></li>
+      </ul>
+    </div></div>
+</section>
 
-            <hr style="border: 2px solid #0277BD; margin: 20px 0;">
+<!-- Timeline: --s and --e count months since June 2024 (June 2024 = 0). --n is "now"; the script keeps it current. -->
+<section class="band" id="experience" style="--n:31">
+  <h2>Research experience</h2>
+  <div class="axis" aria-hidden="true"><div></div><div><span style="--s:0">2024</span><span style="--s:7">2025</span><span style="--s:19">2026</span><span>Now</span></div></div>
+  <div class="job"><div><h3>MIT</h3><i>Visiting Researcher</i><p>Current focus: federated learning and memory reduction techniques for on-device LLM deployment.</p></div>
+    <div><span class="when">Sept 2025 – Present</span><div class="track"><div class="bar" style="--s:15;--e:var(--n);--c:var(--hot)"></div></div></div></div>
+  <div class="job"><div><h3>Saudi AI Med Lab</h3><i>AI Researcher</i><p>Leveraging LLMs to structure echocardiogram reports and AI to enhance cardiac videos.</p></div>
+    <div><span class="when">Jan 2025 – June 2025</span><div class="track"><div class="bar" style="--s:7;--e:13;--c:var(--lime)"></div></div></div></div>
+  <div class="job"><div><h3>Broad Institute of MIT and Harvard</h3><i>ML Researcher</i><p>Building AI/ML tools for complex biological data!</p></div>
+    <div><span class="when">June 2024 – Present</span><div class="track"><div class="bar" style="--s:0;--e:var(--n);--c:var(--holo)"></div></div></div></div>
+</section>
 
-         <div class="research-interests" style="margin-top: 20px;">
-         <h3 style="color: #0277BD;">Research Interests</h3>
-         <ul style="list-style-type: '▹ '; padding-left: 20px; line-height: 1.6;">
-        <li style="margin-bottom: 8px;"><b>AI Safety &amp; Alignment:</b> Developing <b>robust, aligned</b> language and multimodal models that remain safe across <b>adaptation and long interactions</b>.</li>
-        <li style="margin-bottom: 8px;"><b>Human-Centered AI:</b> Designing <b>inclusive</b> AI systems that support <b>human wellbeing</b> while preserving <b>agency and identity</b>.</li>
-        </div>
-            
-            <h3>📰 Latest News</h3>
-            <ul style="padding-left: 20px;">
-                <li style="margin-bottom: 15px;"><b>March 2026:</b> Our work at DIG on memory-efficient fine-tuning for on-device LLMs has been submitted to ACL 2026!</li>
-                 <li style="margin-bottom: 15px;"><b>Jan 2026:</b> Excited to join the organizing team as a Logistics Member for MENAML 2026 at KAUST!</li>
-                 <li style="margin-bottom: 15px;"><b>Sep 2025:</b> Joined MIT as a Visitng Researcher at CSAIL, BCS and McGovern Institute 🦫 !</li>
-                 <li style="margin-bottom: 15px;"><b>July 2025:</b> Served as a TA for the PIF GDP program!</li>
-                 <li style="margin-bottom: 15px;"><b>May 2025:</b> Graduated with a Bachelor's in AI with First Honors!🎓.</li>
-            </ul>
-        </div>
+<section class="band" id="projects">
+  <h2>Research projects</h2>
+  <div class="pods">
+    <article class="pod lead"><div>
+      <div>
+        <span class="tag">Published in AACL-IJCNLP</span>
+        <h3>Parameter Efficiency Is Not Memory Efficiency: Rethinking Fine-Tuning for On-Device LLM Adaptation</h3>
+        <p>LARS is a novel parameter fine-tuning method that decouples memory consumption from sequence length.</p>
+        <p><b>Key contribution:</b> Benchmarked LARS against standard PEFT methods across four LLaMA model variants.</p>
+      </div>
+      <div class="meter pix">
+        <div style="--c:var(--pink);--w:77%"><b>GPU <strong>−23%</strong></b><span></span></div>
+        <div style="--c:var(--lime);--w:52.2%"><b>CPU <strong>−47.8%</strong></b><span></span></div>
+        <p>Average memory footprint reduction with LARS. The lit blocks are the memory still used.</p>
+      </div>
+    </div></article>
+    <article class="pod"><div>
+      <div class="shot"><img src="assets/socam.webp" loading="lazy" alt="Illustration of cells on a conveyor belt streaming into a computer that sorts and charts them"></div>
+      <span class="tag">Under review at Cell Reports Methods</span>
+      <h3>SOCAM: A Supervised Ontology-Aware Cell Annotation Method for Single-Cell Transcriptomic Data</h3>
+      <p>A novel machine learning approach for accurate cell type annotation in single-cell transcriptomic data using hierarchical ontology structures. SOCAM improves annotation accuracy and interpretability for complex cell populations.</p>
+      <p><b>Key contribution:</b> Ontology-aware supervision for robust cell type identification.</p>
+      <p><a class="btn" href="https://www.biorxiv.org/content/10.64898/2026.01.13.699356v1.full.pdf" target="_blank" rel="noopener noreferrer">Read the preprint</a></p>
+    </div></article>
+    <article class="pod"><div>
+      <a class="shot fit" href="assets/naqeeb.webp" aria-label="Open the full pipeline figure"><img src="assets/naqeeb.webp" loading="lazy" alt="Two-stage pipeline: a classifier identifies the vehicle model, then a per-model anomaly detector flags anomalies"></a>
+      <span class="tag">F1-score 85.78%</span>
+      <h3>Anomaly Detection for Under-Vehicle Inspection Using Synthetic and Real-World Data</h3>
+      <p>Proposed a two-stage detection pipeline using EfficientNetB0 and unsupervised learning to identify contraband and structural anomalies. Curated a novel dataset of annotated undercarriage imagery, significantly outperforming manual inspection methods.</p>
+      <p><a class="btn" href="https://github.com/Naqeeb-Platform/Naqeeb" target="_blank" rel="noopener noreferrer">Code + dataset</a></p>
+    </div></article>
+  </div>
+</section>
 
-        <div id="experience" class="pixel-card">
-            <h2>🧠 Research Experience</h2>
-            <br><br>
-            
-            <div class="exp-item">
-                <span class="date">Sept 2025 - Present</span>
-                <h3>MIT</h3>
-                <i>Visiting Researcher</i>
-                <li><b>Current Focus:</b> federated learning and memory reduction techniques for on-device LLM deployment. </li>
-            </div>
+<section class="band" id="news">
+  <h2>Latest news</h2>
+  <div class="pod news"><div>
+    <ol>
+      <li><time datetime="2026-03">March 2026</time><span>Our work at DIG on memory-efficient fine-tuning for on-device LLMs has been submitted to ACL 2026!</span></li>
+      <li><time datetime="2026-01">Jan 2026</time><span>Excited to join the organizing team as a Logistics Member for MENAML 2026 at KAUST!</span></li>
+      <li><time datetime="2025-09">Sep 2025</time><span>Joined MIT as a Visiting Researcher at CSAIL, BCS and McGovern Institute 🦫!</span></li>
+      <li><time datetime="2025-07">July 2025</time><span>Served as a TA for the PIF GDP program!</span></li>
+      <li><time datetime="2025-05">May 2025</time><span>Graduated with a Bachelor's in AI with First Honors! 🎓</span></li>
+    </ol>
+  </div></div>
+</section>
 
-             <div class="exp-item">
-                <span class="date">Jan 2025 - June 2025</span>
-                <h3>Saudi AI Med Lab</h3>
-                <i>AL Researcher</i>
-                <p>Leveraging LLMs to structure echocardiogram reports and AI to enhance cardiac videos.</p>
-            </div>
+<section class="band" id="teaching">
+  <h2>Teaching experience</h2>
+  <div class="class">
+    <article class="pod"><div><div class="glass" style="--c:var(--lime)"><time>July 2025</time><h3>Advanced Computer Vision</h3></div><i>Teaching Assistant @ <b>KAUST</b></i><p>Mentored trainees in the PIF Graduate Development Program (GDP). Facilitated advanced sessions on PyTorch and Object Detection (Faster R-CNN, Segmentation) and implemented technical exam content.</p></div></article>
+    <article class="pod"><div><div class="glass" style="--c:var(--holo)"><time>Feb 2025</time><h3>Arduino &amp; Python Workshop</h3></div><i>Instructor @ <b>Medvation</b> (at KAUST)</i><p>Instructed middle school students on Python basics and Arduino circuit design, mentoring them through hands-on hardware projects.</p></div></article>
+    <article class="pod"><div><div class="glass" style="--c:var(--holo)"><time>Jan 2024 and Jan 2025</time><h3>Intro to Artificial Intelligence</h3></div><i>Teaching Assistant @ <b>KAUST</b></i><p>Mentored 300+ students on core ML concepts, ranging from regression to neural networks. Designed lab exercises to bridge theory with practice and evaluated student coding proficiency.</p></div></article>
+    <article class="pod"><div><div class="glass" style="--c:var(--lime)"><time>Feb 2024</time><h3>Advanced Artificial Intelligence</h3></div><i>Teaching Assistant @ <b>KAUST</b></i><p>Facilitated advanced deep learning sessions using PyTorch, covering Object Detection (Faster R-CNN) and Segmentation. Guided model implementation and evaluated student performance through technical exams and coding projects.</p></div></article>
+  </div>
+</section>
+</main>
 
-            <div class="exp-item">
-                <span class="date">June 2024 - Present</span>
-                <h3>Broad Institute of MIT and Harvard</h3>
-                <i>ML Researcher</i>
-                <p>Building AI/ML tools for complex biological data! 🧬</p>
-            </div>
-        </div>
+<footer class="band"><div class="end">
+  <div><h2>Say hi</h2><a class="btn alt" href="mailto:ebtisams@mit.edu">ebtisams@mit.edu</a></div>
+  <small>Character design by <b>mayabeyd</b><br>Background generated by <b>Banana Pro</b><br>© 2026 Ebtisam Alshehri. Built with ❤️</small>
+</div></footer>
 
-        <div id="projects" class="pixel-card" style="margin-bottom: 40px;">
-            <h2>🔬 Research Projects</h2>
-            <p>A collection of my academic work.</p>
-
-             <div class="project-grid">
-                <div class="project-card">
-                    <img src="assets/mlp.png" class="project-img"> 
-                    <h3>Parameter Efficiency Is Not Memory Efficiency: Rethinking Fine-Tuning for On-Device LLM Adaptation</h3>
-                    <p>
-  <strong>Status:</strong> 📝 Published in AACL-IJCNLP | 
-                    <p>a novel parameter fine-tuning method that decouples memory consumption from sequence length. LARS achieves an average memory footprint reduction of 23% on GPUs and 47.8% on CPUs.</p>
-                    <p><strong>Key Contribution:</strong> Benchmarked (LARS) against standard PEFT methods across four LLaMA model variants</p>
-                </div>
-            
-            
-            <div class="project-grid">
-                <div class="project-card">
-                    <img src="assets/Project1.png" class="project-img"> 
-                    <h3>SOCAM: A Supervised Ontology-Aware Cell Annotation Method for Single-Cell Transcriptomic Data</h3>
-                    <p>
-  <strong>Status:</strong> 📝 Under review at Cell Reports Methods | 
-  Preprint: <a href="https://www.biorxiv.org/content/10.64898/2026.01.13.699356v1.full.pdf" target="_blank" rel="noopener noreferrer">https://www.biorxiv.org/content/10.64898/2026.01.13.699356v1.full.pdf</a>
-</p>
-                    <p>A novel machine learning approach for accurate cell type annotation in single-cell transcriptomic data using hierarchical ontology structures. SOCAM improves annotation accuracy and interpretability for complex cell populations.</p>
-                    <p><strong>Key Contribution:</strong> Ontology-aware supervision for robust cell type identification</p>
-                </div>
-
-                <div class="project-card">
-                    <img src="assets/Figure-1.png" class="project-img">
-                    <h3>Anomaly Detection for Under-Vehicle Inspection
-                     Using Synthetic and Real-World Data</h3>
-                      <p>
-                  Proposed a two-stage detection pipeline using <b>EfficientNetB0</b> and unsupervised learning to identify contraband and structural anomalies. 
-                 Curated a novel dataset of annotated undercarriage imagery, achieving an <b>F1-score of 85.78%</b> and significantly outperforming manual inspection methods.
-                      </p>
-                    <a href="https://github.com/Naqeeb-Platform/Naqeeb" style="color:#E91E63; font-weight:bold;">[Code + Dataset link!]</a>
-                </div>
-            </div>
-        </div>
-
-        </div> <div id="teaching" class="pixel-card" style="margin-top: 40px;">
-            <h2>👩‍🏫 Teaching Experience</h2>
-            <br><br>
-
-             <div class="exp-item">
-              <span class="date">July 2025</span>
-                 <h3>Advanced Computer Vision</h3>
-                <i>Teaching Assistant @ <b>KAUST</b></i>
-                <p>
-              Mentored trainees in the PIF Graduate Development Program (GDP). 
-              Facilitated advanced sessions on <b>PyTorch</b> and <b>Object Detection</b> (Faster R-CNN, Segmentation) 
-              and implemented technical exam content. 
-       </p>
-    </div>
-
-            <div class="exp-item">
-            <span class="date">Feb 2025</span>
-            <h3>Arduino & Python Workshop</h3>
-             <i>Instructor @ <b>Medvation</b> (at KAUST)</i>
-         <p>Instructed middle school students on <b>Python</b> basics and <b>Arduino</b> circuit design, mentoring them through hands-on hardware projects.</p>
-   </div>
-            
-            <div class="exp-item">
-                <span class="date">Jan 2024 and Jan 2025 </span>
-                <h3>Intro to Artificial Intelligence</h3>
-               <i>Teaching Assistant @ <b>KAUST</b></i>
-               <p>Mentored 300+ students on core ML concepts, ranging from regression to neural networks. Designed lab exercises to bridge theory with practice and evaluated student coding proficiency.</p>
-            </div>
-            
-
-            <div class="exp-item">
-                <span class="date">Feb 2024</span>
-                <h3>Advanced Artificial Intelligence</h3>
-                <i>Teaching Assistant @ <b>KAUST</b></i>
-                <p><p>Facilitated advanced deep learning sessions using PyTorch, covering Object Detection (Faster R-CNN) and Segmentation. Guided model implementation and evaluated student performance through technical exams and coding projects.</p></p>
-            </div>
-           
-        </div>
-
-    </div>
-
-    <footer>
-        <p>🎨 <strong>Credits</strong></p>
-        <p>Character design by <strong>mayabeyd</strong></p>
-        <p>Background generated by <strong>Banana Pro</strong></p>
-        <p style="margin-top: 15px;">© 2025 Ebtisam Alshehri | Built with ❤️</p>
-    </footer>
-
+<script>
+{
+  const $=q=>document.querySelector(q), calm=matchMedia('(prefers-reduced-motion:reduce)');
+  // Months from June 2024 through the current month
+  const d=new Date(); $('#experience').style.setProperty('--n',(d.getFullYear()-2024)*12+d.getMonth()-4);
+  // Quotes shown in the sky. Add your own as [text, source].
+  const quotes=[
+    ['We can only see a short distance ahead, but we can see plenty there that needs to be done.','Alan Turing'],
+    ['Attention is the rarest and purest form of generosity.','Simone Weil'],
+    ['One must imagine Sisyphus happy.','Albert Camus'],
+    ['Life can only be understood backwards; but it must be lived forwards.','Søren Kierkegaard'],
+    ['What stands in the way becomes the way.','Marcus Aurelius'],
+    ['A journey of a thousand miles begins with a single step.','Lao Tzu'],
+    ['I dwell in Possibility.','Emily Dickinson'],
+    ['Hope is the thing with feathers that perches in the soul.','Emily Dickinson'],
+    ['I am not afraid of storms, for I am learning how to sail my ship.','Louisa May Alcott'],
+    ['Not all those who wander are lost.','J. R. R. Tolkien'],
+    ['The unexamined life is not worth living.','Socrates'],
+    ['No man is an island, entire of itself.','John Donne'],
+  ];
+  const hero=$('.hero'), bubble=$('.quote'), clamp=(v,a,b)=>Math.max(a,Math.min(v,b));
+  let deck=[], shownAt=-1e9, hide;
+  const say=(x,y)=>{
+    if(!deck.length)deck=quotes.map(q=>[Math.random(),q]).sort((a,b)=>a[0]-b[0]).map(q=>q[1]);
+    const [text,who]=deck.pop();
+    bubble.querySelector('p').textContent='“'+text+'”'; bubble.querySelector('cite').textContent=who;
+    const h=hero.getBoundingClientRect(), g=$('.sign').getBoundingClientRect(), w=$('.welcome').getBoundingClientRect();
+    const bw=bubble.offsetWidth, bh=bubble.offsetHeight, beside=g.right+bw+32<h.right;
+    // Stay near the pointer, but off the name sign and its buttons
+    const left=beside?clamp(x-h.left+24,g.right-h.left+16,h.width-bw-16):(h.width-bw)/2;
+    const top=beside?clamp(y-h.top+24,16,h.height-bh-40):Math.max(12,w.top-h.top-bh-12);
+    bubble.style.left=left+'px'; bubble.style.top=top+'px';
+    bubble.classList.add('on'); shownAt=performance.now();
+    clearTimeout(hide); hide=setTimeout(()=>bubble.classList.remove('on'),7000);
+  };
+  // Click the character for a lap around the sky and a quote
+  const fly=$('.fly');
+  fly.onclick=e=>{e.stopPropagation();fly.classList.remove('zoom');fly.offsetWidth;fly.classList.add('zoom');
+    const b=fly.getBoundingClientRect();say(b.left,b.bottom)};
+  // Tap or click open sky for a quote (phones have no cursor)
+  hero.addEventListener('click',e=>{if(!e.target.closest('.sign'))say(e.clientX,e.clientY)});
+  // Moving the mouse leaves sparkles, and a quote after some travel, at most one every 8 seconds
+  let last=0, far=0, px, py;
+  hero.addEventListener('pointerleave',()=>{px=undefined});
+  hero.addEventListener('pointermove',e=>{
+    if(e.pointerType!=='mouse')return;
+    if(px!==undefined)far+=Math.hypot(e.clientX-px,e.clientY-py);
+    px=e.clientX; py=e.clientY;
+    if(far>250&&performance.now()-shownAt>8000&&!e.target.closest('.sign')){far=0;say(px,py)}
+    if(calm.matches||e.timeStamp-last<70)return; last=e.timeStamp;
+    const s=document.createElementNS('http://www.w3.org/2000/svg','svg');
+    s.setAttribute('class','star spark'); s.innerHTML='<use href="#s"/>';
+    s.style.left=px+8+'px'; s.style.top=py+8+'px';
+    s.onanimationend=()=>s.remove(); document.body.append(s);
+  });
+  // Highlight the current section in the nav
+  const links=[...document.querySelectorAll('nav div a')];
+  const seen=new IntersectionObserver(es=>es.forEach(e=>{const a=links.find(l=>l.hash==='#'+e.target.id);
+    if(e.isIntersecting)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')}),{rootMargin:'-45% 0px -54% 0px'});
+  document.querySelectorAll('main>section').forEach(s=>seen.observe(s));
+}
+</script>
 </body>
 </html>
