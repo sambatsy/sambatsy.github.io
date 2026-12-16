@@ -122,7 +122,10 @@ ul{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:16px}
 .lead>div{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,52px);align-items:center}
 .lead h3{font-size:clamp(34px,3.9vw,48px)}
 .tag{display:inline-block;margin-bottom:14px;padding:3px 12px;background:var(--lime);border:3px solid var(--ink);font:400 20px/1.4 var(--px)}
-.pods p{margin-top:14px}
+.tag.talk{background:var(--holo)}
+.pods p,.links{margin-top:14px}
+.links .btn{padding-inline:16px}
+.links .alt:hover{background:var(--pink)}
 .meter{background:var(--night);color:#fff;padding:clamp(20px,2.6vw,32px)}
 .meter div+div{margin-top:24px}
 .meter b{display:flex;justify-content:space-between;align-items:baseline;font:400 26px var(--px)}
@@ -268,11 +271,14 @@ footer small{font-size:15px;line-height:1.7}
     <article class="pod"><div>
       <div class="shot"><img src="assets/socam-pixel.png" width="1440" height="810" loading="lazy" alt="Pixel art: unlabelled cells stream into a SOCAM scanner, which places one on a cell ontology tree along the path cell, lymphocyte, T cell"></div>
       <span class="tag">Under review at Cell Reports Methods</span>
+      <span class="tag talk">Presented at the SD4H &amp; GenBio Workshops, ICML 2026</span>
       <h3>SOCAM: A Supervised Ontology-Aware Cell Annotation Method for Single-Cell Transcriptomic Data</h3>
       <p>Nimish Magre*, <b>Ebtisam Alshehri*</b>, Fedor Grab, Yerdos Ordabayev, Steven A. McCarroll, Mehrtash Babadi, Stephen J. Fleming <small>(*equal contribution)</small></p>
       <p>A novel machine learning approach for accurate cell type annotation in single-cell transcriptomic data using hierarchical ontology structures. SOCAM improves annotation accuracy and interpretability for complex cell populations.</p>
       <p><b>Key contribution:</b> Ontology-aware supervision for robust cell type identification.</p>
-      <p><a class="btn" href="https://www.biorxiv.org/content/10.64898/2026.01.13.699356v1.full.pdf" target="_blank" rel="noopener noreferrer">Read the preprint</a></p>
+      <div class="row links"><a class="btn" href="https://www.biorxiv.org/content/10.64898/2026.01.13.699356v1.full.pdf" target="_blank" rel="noopener noreferrer">Read the preprint</a>
+        <a class="btn alt" href="https://openreview.net/forum?id=IogpUJXN95" target="_blank" rel="noopener noreferrer">SD4H paper</a>
+        <a class="btn alt" href="https://openreview.net/forum?id=s8uo2Gntqr" target="_blank" rel="noopener noreferrer">GenBio paper</a></div>
     </div></article>
     <article class="pod"><div>
       <a class="shot fit" href="assets/naqeeb.webp" aria-label="Open the full pipeline figure"><img src="assets/naqeeb.webp" loading="lazy" alt="Two-stage pipeline: a classifier identifies the vehicle model, then a per-model anomaly detector flags anomalies"></a>
