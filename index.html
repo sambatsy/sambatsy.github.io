@@ -102,6 +102,9 @@ ul{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:16px}
 #experience h2{color:var(--holo)}
 .job,.axis{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px;align-items:center}
 .job{padding:26px 0;border-top:4px dotted #5566d2}
+.who{display:grid;grid-template-columns:104px minmax(0,1fr);gap:20px;align-items:start}
+.logo{display:grid;place-items:center;height:76px;background:#fff}
+.logo img,.logo svg{width:80px;height:56px;object-fit:contain;shape-rendering:auto}
 .job h3{color:#fff}
 .job i{color:var(--pink)}
 .job p{margin-top:8px}
@@ -157,6 +160,7 @@ footer small{font-size:15px;line-height:1.7}
   .axis>:first-child{display:none}
 }
 @media(max-width:620px){
+  .who{grid-template-columns:84px minmax(0,1fr);gap:16px}.logo{height:64px}.logo img,.logo svg{width:64px;height:46px}
   nav{padding:0}nav>a{display:none}nav div{width:100%;justify-content:space-between}
   nav a{padding:0 7px;font-size:17px;min-height:52px}
   .hero{height:auto;min-height:min(88svh,760px);padding-top:190px}
@@ -222,11 +226,14 @@ footer small{font-size:15px;line-height:1.7}
 <section class="band" id="experience" style="--n:31">
   <h2>Research experience</h2>
   <div class="axis" aria-hidden="true"><div></div><div><span style="--s:0">2024</span><span style="--s:7">2025</span><span style="--s:19">2026</span><span>Now</span></div></div>
-  <div class="job"><div><h3>MIT</h3><i>Visiting Researcher</i><p>Current focus: federated learning and memory reduction techniques for on-device LLM deployment.</p></div>
+  <!-- KAUST start month: set --s to months since June 2024 (e.g. June 2025 = 12) and add it to the date line -->
+  <div class="job"><div class="who"><div class="logo pix"><img src="assets/logos/kaust.svg" alt="KAUST logo"></div><div><h3>KAUST</h3><i>AI Researcher</i><p>Developing AI safety methods for LLMs, VLMs, agents, and multimodal deep RL (GRPO, PPO) and DPO, with Prof. Bernard Ghanem (IVUL) and Prof. Jürgen Schmidhuber.</p></div></div>
+    <div><span class="when">Present</span><div class="track"><div class="bar" style="--s:calc(var(--n) - 1);--e:var(--n);--c:#ffd23f"></div></div></div></div>
+  <div class="job"><div class="who"><div class="logo pix"><img src="assets/logos/mit.svg" alt="MIT logo"></div><div><h3>MIT</h3><i>Visiting Researcher</i><p>Current focus: federated learning and memory reduction techniques for on-device LLM deployment.</p></div></div>
     <div><span class="when">Sept 2025 – Present</span><div class="track"><div class="bar" style="--s:15;--e:var(--n);--c:var(--hot)"></div></div></div></div>
-  <div class="job"><div><h3>Saudi AI Med Lab</h3><i>AI Researcher</i><p>Leveraging LLMs to structure echocardiogram reports and AI to enhance cardiac videos.</p></div>
+  <div class="job"><div class="who"><div class="logo pix"><svg viewBox="0 0 9 8" aria-hidden="true" style="shape-rendering:crispEdges"><path fill="#f552cf" d="M1 0h2v1h3v-1h2v1h1v3h-1v1h-1v1h-1v1h-1v1h-1v-1h-1v-1h-1v-1h-1v-1h-1v-3h1z"/><path fill="#1b1f5e" d="M1 3h1v1h-1zM2 3h1v1h-1zM3 2h1v1h-1zM4 3h1v1h-1zM4 4h1v1h-1zM5 4h1v1h-1zM6 3h1v1h-1zM7 3h1v1h-1z"/></svg></div><div><h3>Saudi AI Med Lab</h3><i>AI Researcher</i><p>Leveraging LLMs to structure echocardiogram reports and AI to enhance cardiac videos.</p></div></div>
     <div><span class="when">Jan 2025 – June 2025</span><div class="track"><div class="bar" style="--s:7;--e:13;--c:var(--lime)"></div></div></div></div>
-  <div class="job"><div><h3>Broad Institute of MIT and Harvard</h3><i>ML Researcher</i><p>Building AI/ML tools for complex biological data!</p></div>
+  <div class="job"><div class="who"><div class="logo pix"><img src="assets/logos/broad.png" alt="Broad Institute logo"></div><div><h3>Broad Institute of MIT and Harvard</h3><i>ML Researcher</i><p>Building AI/ML tools for complex biological data!</p></div></div>
     <div><span class="when">June 2024 – Present</span><div class="track"><div class="bar" style="--s:0;--e:var(--n);--c:var(--holo)"></div></div></div></div>
 </section>
 
