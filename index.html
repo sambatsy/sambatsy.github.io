@@ -136,6 +136,7 @@ ul{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:16px}
 .pods .lead{grid-column:1/-1;margin:0}
 .shot{display:block;margin-bottom:22px;border:4px solid var(--ink);background:#fff}
 .lead .shot{margin:0}
+@media(min-width:821px){.flip .shot{order:2}}
 .shot img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
 .shot.fit img{object-fit:contain;padding:8px}
 
@@ -281,24 +282,28 @@ footer small{font-size:15px;line-height:1.7}
         <p><a class="btn" href="https://arxiv.org/abs/2606.30263" target="_blank" rel="noopener noreferrer">Read the preprint</a></p>
       </div>
     </div></article>
-    <article class="pod"><div>
+    <article class="pod lead flip"><div>
       <div class="shot"><img src="assets/socam-pixel.png" width="1440" height="810" loading="lazy" alt="Pixel art: unlabelled cells stream into a SOCAM scanner, which places one on a cell ontology tree along the path cell, lymphocyte, T cell"></div>
-      <span class="tag">Under review at Cell Reports Methods</span>
-      <span class="tag talk">Presented at the SD4H &amp; GenBio Workshops, ICML 2026</span>
-      <h3>SOCAM: A Supervised Ontology-Aware Cell Annotation Method for Single-Cell Transcriptomic Data</h3>
-      <p>Nimish Magre*, <b>Ebtisam Alshehri*</b>, Fedor Grab, Yerdos Ordabayev, Steven A. McCarroll, Mehrtash Babadi, Stephen J. Fleming <small>(*equal contribution)</small></p>
-      <p>A novel machine learning approach for accurate cell type annotation in single-cell transcriptomic data using hierarchical ontology structures. SOCAM improves annotation accuracy and interpretability for complex cell populations.</p>
-      <p><b>Key contribution:</b> Ontology-aware supervision for robust cell type identification.</p>
-      <div class="row links"><a class="btn" href="https://www.biorxiv.org/content/10.64898/2026.01.13.699356v1.full.pdf" target="_blank" rel="noopener noreferrer">Read the preprint</a>
-        <a class="btn alt" href="https://openreview.net/forum?id=IogpUJXN95" target="_blank" rel="noopener noreferrer">SD4H paper</a>
-        <a class="btn alt" href="https://openreview.net/forum?id=s8uo2Gntqr" target="_blank" rel="noopener noreferrer">GenBio paper</a></div>
+      <div>
+        <span class="tag">Under review at Cell Reports Methods</span>
+        <span class="tag talk">Presented at the SD4H &amp; GenBio Workshops, ICML 2026</span>
+        <h3>SOCAM: A Supervised Ontology-Aware Cell Annotation Method for Single-Cell Transcriptomic Data</h3>
+        <p>Nimish Magre*, <b>Ebtisam Alshehri*</b>, Fedor Grab, Yerdos Ordabayev, Steven A. McCarroll, Mehrtash Babadi, Stephen J. Fleming <small>(*equal contribution)</small></p>
+        <p>A novel machine learning approach for accurate cell type annotation in single-cell transcriptomic data using hierarchical ontology structures. SOCAM improves annotation accuracy and interpretability for complex cell populations.</p>
+        <p><b>Key contribution:</b> Ontology-aware supervision for robust cell type identification.</p>
+        <div class="row links"><a class="btn" href="https://www.biorxiv.org/content/10.64898/2026.01.13.699356v1.full.pdf" target="_blank" rel="noopener noreferrer">Read the preprint</a>
+          <a class="btn alt" href="https://openreview.net/forum?id=IogpUJXN95" target="_blank" rel="noopener noreferrer">SD4H paper</a>
+          <a class="btn alt" href="https://openreview.net/forum?id=s8uo2Gntqr" target="_blank" rel="noopener noreferrer">GenBio paper</a></div>
+      </div>
     </div></article>
-    <article class="pod"><div>
+    <article class="pod lead"><div>
       <a class="shot fit" href="assets/naqeeb.webp" aria-label="Open the full pipeline figure"><img src="assets/naqeeb.webp" loading="lazy" alt="Two-stage pipeline: a classifier identifies the vehicle model, then a per-model anomaly detector flags anomalies"></a>
-      <span class="tag">F1-score 85.78%</span>
-      <h3>Anomaly Detection for Under-Vehicle Inspection Using Synthetic and Real-World Data</h3>
-      <p>Proposed a two-stage detection pipeline using EfficientNetB0 and unsupervised learning to identify contraband and structural anomalies. Curated a novel dataset of annotated undercarriage imagery, significantly outperforming manual inspection methods.</p>
-      <p><a class="btn" href="https://github.com/Naqeeb-Platform/Naqeeb" target="_blank" rel="noopener noreferrer">Code + dataset</a></p>
+      <div>
+        <span class="tag">F1-score 85.78%</span>
+        <h3>Anomaly Detection for Under-Vehicle Inspection Using Synthetic and Real-World Data</h3>
+        <p>Proposed a two-stage detection pipeline using EfficientNetB0 and unsupervised learning to identify contraband and structural anomalies. Curated a novel dataset of annotated undercarriage imagery, significantly outperforming manual inspection methods.</p>
+        <p><a class="btn" href="https://github.com/Naqeeb-Platform/Naqeeb" target="_blank" rel="noopener noreferrer">Code + dataset</a></p>
+      </div>
     </div></article>
   </div>
 </section>
