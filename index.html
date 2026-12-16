@@ -132,6 +132,7 @@ ul{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:16px}
 .pods{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
 .pods .lead{grid-column:1/-1;margin:0}
 .shot{display:block;margin-bottom:22px;border:4px solid var(--ink);background:#fff}
+.lead .shot{margin:0}
 .shot img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
 .shot.fit img{object-fit:contain;padding:8px}
 
@@ -251,6 +252,16 @@ footer small{font-size:15px;line-height:1.7}
         <div style="--c:var(--pink);--w:77%"><b>GPU <strong>−23%</strong></b><span></span></div>
         <div style="--c:var(--lime);--w:52.2%"><b>CPU <strong>−47.8%</strong></b><span></span></div>
         <p>Average memory footprint reduction with LARS. The lit blocks are the memory still used.</p>
+      </div>
+    </div></article>
+    <article class="pod lead"><div>
+      <div class="shot"><img src="assets/hidden-harm.png" width="1440" height="810" loading="lazy" alt="Pixel art: training samples that look benign pass a filter, and a magnifying glass reveals a pink imp hidden inside one"></div>
+      <div>
+        <span class="tag">Submitted to ACL 2027</span>
+        <h3>Defending Against Harmful Supervision Hidden in Benign Samples</h3>
+        <p>Bang An, Yibo Yang, Dandan Guo, <b>Ebtisam Alshehri</b>, Carlos Hinojosa, Bernard Ghanem</p>
+        <p><b>Key contribution:</b> Benchmarked how harmful data hidden in benign-looking samples evades moderation filters, and how well defenses preserve LLM safety and utility after fine-tuning attacks.</p>
+        <p><a class="btn" href="https://arxiv.org/abs/2606.30263" target="_blank" rel="noopener noreferrer">Read the preprint</a></p>
       </div>
     </div></article>
     <article class="pod"><div>
