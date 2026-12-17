@@ -152,7 +152,6 @@ ul{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:16px}
 .tags{grid-column:1/-1;margin-bottom:calc(-1*clamp(24px,4vw,52px))}
 @media(min-width:821px){.flip .shot{order:2}.tags{order:-1}}
 .shot img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
-.shot.fit img{object-fit:contain;padding:8px}
 
 /* Teaching */
 #teaching{--b:var(--pink)}
@@ -312,12 +311,13 @@ footer small{font-size:15px;line-height:1.7}
       </div>
     </div></article>
     <article class="pod lead"><div>
-      <a class="shot fit" href="assets/naqeeb.webp" aria-label="Open the full pipeline figure"><img src="assets/naqeeb.webp" loading="lazy" alt="Two-stage pipeline: a classifier identifies the vehicle model, then a per-model anomaly detector flags anomalies"></a>
+      <div class="shot"><img src="assets/under-vehicle.png" width="1440" height="810" loading="lazy" alt="Pixel art: a scanner under a car on a ramp identifies the car model, then a scan of its underside highlights a hidden package as an anomaly"></div>
       <div>
         <span class="tag">Senior project</span>
         <h3>Anomaly Detection for Under-Vehicle Inspection Using Synthetic and Real-World Data</h3>
         <p>Proposed a two-stage detection pipeline using EfficientNetB0 and unsupervised learning to identify contraband and structural anomalies. Curated a novel dataset of annotated undercarriage imagery, achieving an <b>F1-score of 85.78%</b> and significantly outperforming manual inspection methods.</p>
-        <p><a class="btn" href="https://github.com/Naqeeb-Platform/Naqeeb" target="_blank" rel="noopener noreferrer">Code + dataset</a></p>
+        <div class="row links"><a class="btn" href="https://github.com/Naqeeb-Platform/Naqeeb" target="_blank" rel="noopener noreferrer">Code + dataset</a>
+        <a class="btn alt" href="assets/naqeeb.webp" target="_blank">Pipeline figure</a></div>
       </div>
     </div></article>
   </div>
