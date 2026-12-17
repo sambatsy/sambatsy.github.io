@@ -53,6 +53,7 @@ a:focus-visible,button:focus-visible{outline:4px solid var(--lime);outline-offse
 .btn:hover{background:var(--link)}
 .btn.alt{background:var(--lime);color:var(--ink)}
 .btn.alt:hover{background:#fff}
+.btn.soon,.btn.soon:hover{background:var(--steel);color:var(--ink)}
 
 /* Navigation */
 nav{position:sticky;top:0;z-index:9;display:flex;align-items:stretch;justify-content:space-between;padding-inline:max(4vw,8px);background:linear-gradient(#fff 0 8px,#e3e8fd 8px 60%,var(--steel) 60%);border-bottom:4px solid var(--ink)}
@@ -145,7 +146,9 @@ ul{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:16px}
 .pods .lead{grid-column:1/-1;margin:0}
 .shot{display:block;margin-bottom:22px;border:4px solid var(--ink);background:#fff}
 .lead .shot{margin:0}
-@media(min-width:821px){.flip .shot{order:2}}
+/* Labels too long for the text column get a row across the card */
+.tags{grid-column:1/-1;margin-bottom:calc(-1*clamp(24px,4vw,52px))}
+@media(min-width:821px){.flip .shot{order:2}.tags{order:-1}}
 .shot img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
 .shot.fit img{object-fit:contain;padding:8px}
 
@@ -257,11 +260,11 @@ footer small{font-size:15px;line-height:1.7}
     <article class="pod lead"><div>
       <div class="shot"><img src="assets/multi-turn-agents.png" width="1440" height="810" loading="lazy" alt="Pixel art: a robot agent recognizes a hazard, passes turns 1 and 2 safely, then acts unsafely at turn 3"></div>
       <div>
-        <span class="tag">In preparation for submission to ICML 2027 </span>
-        <span class="tag talk">Preprint soon!</span>
+        <span class="tag">In preparation for submission to ICML 2027</span>
         <h3>Robust Safety Alignment of Multimodal Agents across Multi-Turn Interactions</h3>
         <p><b>Ebtisam Alshehri</b>, Carlos Hinojosa, Yanning Dai, Bang An, Dmitrii Khizbullin, Jürgen Schmidhuber, Bernard Ghanem</p>
         <p><b>Key contribution:</b> Leading the design of image-based attacks that reveal when multimodal agents recognize hazards but still act unsafely, and contributing to an RL defense that improves safety across turns.</p>
+        <p><span class="btn soon">Preprint soon!</span></p>
       </div>
     </div></article>
     <article class="pod lead"><div>
@@ -293,9 +296,11 @@ footer small{font-size:15px;line-height:1.7}
     </div></article>
     <article class="pod lead flip"><div>
       <div class="shot"><img src="assets/socam-pixel.png" width="1440" height="810" loading="lazy" alt="Pixel art: unlabelled cells stream into a SOCAM scanner, which places one on a cell ontology tree along the path cell, lymphocyte, T cell"></div>
-      <div>
+      <div class="tags">
         <span class="tag">Under review at Cell Reports Methods</span>
         <span class="tag talk">Presented at the SD4H &amp; GenBio Workshops, ICML 2026</span>
+      </div>
+      <div>
         <h3>SOCAM: A Supervised Ontology-Aware Cell Annotation Method for Single-Cell Transcriptomic Data</h3>
         <p>Nimish Magre*, <b>Ebtisam Alshehri*</b>, Fedor Grab, Yerdos Ordabayev, Steven A. McCarroll, Mehrtash Babadi, Stephen J. Fleming <small>(*equal contribution)</small></p>
         <p>A novel machine learning approach for accurate cell type annotation in single-cell transcriptomic data using hierarchical ontology structures. SOCAM improves annotation accuracy and interpretability for complex cell populations.</p>
