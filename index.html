@@ -105,6 +105,7 @@ ul{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:16px}
 .news ol{list-style:none;margin:0;padding:0}
 .news li{display:grid;grid-template-columns:140px 1fr;gap:16px;padding:13px 0}
 .news li+li{border-top:4px dotted var(--steel)}
+.flag{display:inline-block;width:21px;height:14px;margin-left:2px;vertical-align:-2px;outline:1px solid var(--ink)}
 .news time{font:400 24px/1.35 var(--px);color:var(--link)}
 
 /* Experience: hologram timeline */
@@ -191,7 +192,7 @@ footer small{font-size:15px;line-height:1.7}
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ctl" viewBox="0 0 29 9"><path fill="#1b1f5e" d="M0 0h9v9H0zM10 0h9v9h-9zM20 0h9v9h-9z"/><path fill="currentColor" d="M1 1h7v7H1zM11 1h7v7h-7zM21 1h7v7h-7z"/><path fill="#1b1f5e" d="M2 6h5v1H2zM12 2h5v5h-5zM22 2h1v1h1v1h1v-1h1v-1h1v1h-1v1h-1v1h1v1h1v1h-1v-1h-1v-1h-1v1h-1v1h-1v-1h1v-1h1v-1h-1v-1h-1z"/><path fill="currentColor" d="M13 4h3v2h-3z"/></symbol><symbol id="s" viewBox="0 0 7 7"><path d="M3 0h1v2h1v1h2v1H5v1H4v2H3V5H2V4H0V3h2V2h1z"/></symbol></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="cn" viewBox="0 0 36 24"><path fill="#ee1c25" d="M0 0h36v24H0z"/><path fill="#ff0" d="M6.00 2.40L6.81 4.89L9.42 4.89L7.31 6.42L8.12 8.91L6.00 7.38L3.88 8.91L4.69 6.42L2.58 4.89L5.19 4.89zM10.97 3.02L11.54 2.36L11.09 1.61L11.90 1.95L12.47 1.30L12.39 2.16L13.20 2.51L12.35 2.70L12.27 3.57L11.82 2.82zM13.21 4.97L13.99 4.59L13.87 3.72L14.48 4.35L15.26 3.96L14.85 4.74L15.46 5.36L14.60 5.21L14.19 5.98L14.07 5.12zM13.25 8.07L14.12 8.04L14.36 7.20L14.66 8.02L15.53 7.99L14.84 8.53L15.14 9.34L14.42 8.86L13.73 9.40L13.97 8.56zM11.06 10.05L11.88 10.36L12.42 9.68L12.38 10.55L13.20 10.86L12.36 11.09L12.32 11.96L11.84 11.23L11.00 11.46L11.54 10.78z"/></symbol><symbol id="kr" viewBox="0 0 36 24"><path fill="#fff" d="M0 0h36v24H0z"/><g transform="translate(18 12)"><g transform="rotate(33.69)"><circle r="6" fill="#0047a0"/><path fill="#cd2e3a" d="M-6 0A6 6 0 0 1 6 0A3 3 0 0 0 0 0A3 3 0 0 1-6 0z"/><path d="M-13-3h1v6h-1zM-11.5-3h1v6h-1zM-10-3h1v6h-1zM9-3h1v2.75h-1zM9 .25h1V3h-1zM10.5-3h1v2.75h-1zM10.5 .25h1V3h-1zM12-3h1v2.75h-1zM12 .25h1V3h-1z"/></g><path transform="rotate(-33.69)" d="M-13-3h1v6h-1zM-11.5-3h1v2.75h-1zM-11.5 .25h1V3h-1zM-10-3h1v6h-1zM9-3h1v2.75h-1zM9 .25h1V3h-1zM10.5-3h1v6h-1zM12-3h1v2.75h-1zM12 .25h1V3h-1z"/></g></symbol><symbol id="ctl" viewBox="0 0 29 9"><path fill="#1b1f5e" d="M0 0h9v9H0zM10 0h9v9h-9zM20 0h9v9h-9z"/><path fill="currentColor" d="M1 1h7v7H1zM11 1h7v7h-7zM21 1h7v7h-7z"/><path fill="#1b1f5e" d="M2 6h5v1H2zM12 2h5v5h-5zM22 2h1v1h1v1h1v-1h1v-1h1v1h-1v1h-1v1h1v1h1v1h-1v-1h-1v-1h-1v1h-1v1h-1v-1h1v-1h1v-1h-1v-1h-1z"/><path fill="currentColor" d="M13 4h3v2h-3z"/></symbol><symbol id="s" viewBox="0 0 7 7"><path d="M3 0h1v2h1v1h2v1H5v1H4v2H3V5H2V4H0V3h2V2h1z"/></symbol></svg>
 
 <nav aria-label="Main">
   <a href="#top"><svg class="star"><use href="#s"/></svg>Ebtisam Alshehri</a>
@@ -243,9 +244,8 @@ footer small{font-size:15px;line-height:1.7}
 <section class="band" id="experience" style="--n:31">
   <h2>Research experience</h2>
   <div class="axis" aria-hidden="true"><div></div><div><span style="--s:0">2024</span><span style="--s:7">2025</span><span style="--s:19">2026</span><span>Now</span></div></div>
-  <!-- KAUST start month: set --s to months since June 2024 (e.g. June 2025 = 12) and add it to the date line -->
   <div class="job"><div class="who"><div class="logo pix"><img src="assets/logos/kaust.svg" alt="KAUST logo"></div><div><h3>KAUST</h3><i>AI Researcher</i><p>Developing AI safety methods for LLMs, VLMs, agents, and multimodal deep RL (GRPO, PPO) and DPO, with Prof. Bernard Ghanem (IVUL) and Prof. Jürgen Schmidhuber.</p></div></div>
-    <div><span class="when">Present</span><div class="track"><div class="bar" style="--s:calc(var(--n) - 1);--e:var(--n);--c:#ffd23f"></div></div></div></div>
+    <div><span class="when">May 2026 – Present</span><div class="track"><div class="bar" style="--s:23;--e:var(--n);--c:#ffd23f"></div></div></div></div>
   <div class="job"><div class="who"><div class="logo pix"><img src="assets/logos/mit.svg" alt="MIT logo"></div><div><h3>MIT</h3><i>Visiting Researcher</i><p>Current focus: federated learning and memory reduction techniques for on-device LLM deployment.</p></div></div>
     <div><span class="when">Sept 2025 – Present</span><div class="track"><div class="bar" style="--s:15;--e:var(--n);--c:var(--hot)"></div></div></div></div>
   <div class="job"><div class="who"><div class="logo pix"><svg viewBox="0 0 9 8" aria-hidden="true" style="shape-rendering:crispEdges"><path fill="#f552cf" d="M1 0h2v1h3v-1h2v1h1v3h-1v1h-1v1h-1v1h-1v1h-1v-1h-1v-1h-1v-1h-1v-1h-1v-3h1z"/><path fill="#1b1f5e" d="M1 3h1v1h-1zM2 3h1v1h-1zM3 2h1v1h-1zM4 3h1v1h-1zM4 4h1v1h-1zM5 4h1v1h-1zM6 3h1v1h-1zM7 3h1v1h-1z"/></svg></div><div><h3>Saudi AI Med Lab</h3><i>AI Researcher</i><p>Leveraging LLMs to structure echocardiogram reports and AI to enhance cardiac videos.</p></div></div>
@@ -326,6 +326,12 @@ footer small{font-size:15px;line-height:1.7}
   <h2>Latest news</h2>
   <div class="pod news"><div>
     <ol>
+      <li><time datetime="2026-12">Dec 2026</time><span>Our LARS work was featured on the <a href="https://www.csail.mit.edu/" target="_blank" rel="noopener noreferrer">MIT CSAIL front page</a>!</span></li>
+      <li><time datetime="2026-11">Nov 2026</time><span>MIT CSAIL News wrote about LARS: <a href="https://www.csail.mit.edu/news/adapt-ai-model-small-device-keep-its-training-notes-concise" target="_blank" rel="noopener noreferrer">To adapt an AI model to a small device, keep its training notes concise</a>.</span></li>
+      <li><time datetime="2026-11">Nov 2026</time><span><a href="https://aclanthology.org/2026.aacl-long.255/" target="_blank" rel="noopener noreferrer">LARS</a>, our work on memory-efficient LLM fine-tuning, was published at <a href="https://2026.aaclnet.org/" target="_blank" rel="noopener noreferrer">AACL-IJCNLP 2026</a> in Hengqin, China! <svg class="flag" role="img" aria-label="Flag of China"><use href="#cn"/></svg></span></li>
+      <li><time datetime="2026-07">July 2026</time><span>Presented SOCAM at the <a href="https://openreview.net/forum?id=IogpUJXN95" target="_blank" rel="noopener noreferrer">SD4H</a> and <a href="https://openreview.net/forum?id=s8uo2Gntqr" target="_blank" rel="noopener noreferrer">GenBio</a> workshops at ICML 2026 in Seoul, South Korea! <svg class="flag" role="img" aria-label="Flag of South Korea"><use href="#kr"/></svg></span></li>
+      <li><time datetime="2026-06">June 2026</time><span>New preprint: <a href="https://arxiv.org/abs/2606.30263" target="_blank" rel="noopener noreferrer">DR-SFT</a>, a defense against harmful supervision hidden in benign fine-tuning data.</span></li>
+      <li><time datetime="2026-05">May 2026</time><span>Joined KAUST as an AI Researcher in the <a href="https://ivul.kaust.edu.sa/" target="_blank" rel="noopener noreferrer">Image and Video Understanding Lab (IVUL)</a>, working on AI safety!</span></li>
       <li><time datetime="2026-03">March 2026</time><span>Our work at DIG on memory-efficient fine-tuning for on-device LLMs has been submitted to ACL ARR 2026!</span></li>
       <li><time datetime="2026-01">Jan 2026</time><span>Excited to join the organizing team as a Logistics Member for <a href="https://cemse.kaust.edu.sa/articles/2026/01/26/kaust-collaboration-mcit-host-second-edition-mena-machine-learning-winter" target="_blank" rel="noopener noreferrer">MenaML 2026</a> at KAUST!</span></li>
       <li><time datetime="2025-09">Sep 2025</time><span>Joined MIT as a Visiting Researcher at CSAIL, BCS and McGovern Institute 🦫!</span></li>
