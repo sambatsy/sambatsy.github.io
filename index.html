@@ -31,7 +31,7 @@ a:focus-visible,button:focus-visible{outline:4px solid var(--lime);outline-offse
 .star{width:16px;height:16px;fill:currentColor;shape-rendering:crispEdges;flex:none}
 
 /* Stepped pixel corners. --p is the size of one "pixel". */
-.pix,.pod,.pod>div,.btn{--p:4px;clip-path:polygon(
+.pix,.pod,.pod>div,.win,.win>div,.btn{--p:4px;clip-path:polygon(
   0 calc(5*var(--p)),var(--p) calc(5*var(--p)),var(--p) calc(3*var(--p)),calc(2*var(--p)) calc(3*var(--p)),calc(2*var(--p)) calc(2*var(--p)),calc(3*var(--p)) calc(2*var(--p)),calc(3*var(--p)) var(--p),calc(5*var(--p)) var(--p),calc(5*var(--p)) 0,
   calc(100% - 5*var(--p)) 0,calc(100% - 5*var(--p)) var(--p),calc(100% - 3*var(--p)) var(--p),calc(100% - 3*var(--p)) calc(2*var(--p)),calc(100% - 2*var(--p)) calc(2*var(--p)),calc(100% - 2*var(--p)) calc(3*var(--p)),calc(100% - var(--p)) calc(3*var(--p)),calc(100% - var(--p)) calc(5*var(--p)),100% calc(5*var(--p)),
   100% calc(100% - 5*var(--p)),calc(100% - var(--p)) calc(100% - 5*var(--p)),calc(100% - var(--p)) calc(100% - 3*var(--p)),calc(100% - 2*var(--p)) calc(100% - 3*var(--p)),calc(100% - 2*var(--p)) calc(100% - 2*var(--p)),calc(100% - 3*var(--p)) calc(100% - 2*var(--p)),calc(100% - 3*var(--p)) calc(100% - var(--p)),calc(100% - 5*var(--p)) calc(100% - var(--p)),calc(100% - 5*var(--p)) 100%,
@@ -39,6 +39,15 @@ a:focus-visible,button:focus-visible{outline:4px solid var(--lime);outline-offse
 /* A chrome capsule, like the buildings in the sky */
 .pod{background:var(--ink);padding:4px}
 .pod>div{height:100%;background:var(--chrome);box-shadow:inset 0 8px #fff,inset 0 -12px var(--steel),inset -8px 0 #d9dffa;padding:clamp(22px,3vw,38px);padding-bottom:calc(clamp(22px,3vw,38px) + 12px)}
+/* A retro window: striped title bar, a tab with the title, and a button that rolls it up */
+.win{background:var(--ink);padding:4px}
+.title{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding:8px 16px 0 20px;background:repeating-linear-gradient(var(--pink) 0 4px,#ffb9f0 4px 8px);border-bottom:4px solid var(--ink)}
+.tab{display:flex;align-items:center;gap:10px;margin-bottom:-5px;padding:5px 20px 8px 14px;background:#fff;border:4px solid var(--ink);border-bottom:0;font:400 24px/28px var(--px);clip-path:polygon(0 4px,4px 4px,4px 0,calc(100% - 4px) 0,calc(100% - 4px) 4px,100% 4px,100% 100%,0 100%)}
+.tab .star{color:var(--hot)}
+.ctl{flex:none;align-self:center;margin:-8px 0 0;padding:8px 4px;border:0;background:none;color:#fff;cursor:pointer}
+.ctl:hover{color:var(--lime)}
+.ctl svg{display:block;width:87px;height:27px;shape-rendering:crispEdges}
+.body{background:var(--chrome);box-shadow:inset 0 8px #fff,inset 0 -12px var(--steel),inset -8px 0 #d9dffa;padding:clamp(22px,3vw,38px);padding-bottom:calc(clamp(22px,3vw,38px) + 12px)}
 .glass{--c:var(--pink);background:linear-gradient(115deg,#fff0 0 22%,#fff7 22% 31%,#fff0 31% 35%,#fff7 35% 38%,#fff0 38%),var(--c);border:4px solid var(--ink)}
 .btn{--p:3px;display:inline-flex;align-items:center;min-height:48px;padding:6px 22px;background:var(--ink);color:#fff;font:400 23px var(--px);text-decoration:none}
 .btn:hover{background:var(--link)}
@@ -56,7 +65,7 @@ nav div{display:flex}
 .hero>.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 24%}
 .sign{position:relative;width:min(470px,100%)}
 .welcome{position:relative;width:min(430px,88%);height:auto;margin-left:4px;overflow:visible}
-.sign>div{padding:16px 16px 30px}
+.sign .body{padding:20px 20px 32px}
 .sign .glass{padding:12px 18px}
 h1{font-size:clamp(36px,3.6vw,46px);line-height:1}
 .sign p{margin:12px 4px 14px;font-size:16px;line-height:1.45}
@@ -91,7 +100,7 @@ h1{font-size:clamp(36px,3.6vw,46px);line-height:1}
 ul{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:16px}
 .pts li{display:grid;grid-template-columns:20px 1fr;gap:12px}
 .pts .star{width:20px;height:20px;margin-top:4px;color:var(--hot)}
-.focus{margin-top:28px}.focus .pts{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 40px}
+.focus{margin-top:28px}.focus .pts{margin:0;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 40px}
 .news ol{list-style:none;margin:0;padding:0}
 .news li{display:grid;grid-template-columns:140px 1fr;gap:16px;padding:13px 0}
 .news li+li{border-top:4px dotted var(--steel)}
@@ -170,6 +179,7 @@ footer small{font-size:15px;line-height:1.7}
   nav a{padding:0 7px;font-size:17px;min-height:52px}
   .hero{height:auto;min-height:min(88svh,760px);padding-top:190px}
   .btn{padding-inline:16px}
+  .title{gap:4px;padding-right:12px}.tab{padding-inline:10px;font-size:20px}.tab .star{display:none}
   .hero>.bg{object-position:72% 0}
   .fly{top:28px;right:8%;width:min(56vw,230px)}
   .news li{grid-template-columns:1fr;gap:0}
@@ -178,7 +188,7 @@ footer small{font-size:15px;line-height:1.7}
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="s" viewBox="0 0 7 7"><path d="M3 0h1v2h1v1h2v1H5v1H4v2H3V5H2V4H0V3h2V2h1z"/></symbol></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ctl" viewBox="0 0 29 9"><path fill="#1b1f5e" d="M0 0h9v9H0zM10 0h9v9h-9zM20 0h9v9h-9z"/><path fill="currentColor" d="M1 1h7v7H1zM11 1h7v7h-7zM21 1h7v7h-7z"/><path fill="#1b1f5e" d="M2 6h5v1H2zM12 2h5v5h-5zM22 2h1v1h1v1h1v-1h1v-1h1v1h-1v1h-1v1h1v1h1v1h-1v-1h-1v-1h-1v1h-1v1h-1v-1h1v-1h1v-1h-1v-1h-1z"/><path fill="currentColor" d="M13 4h3v2h-3z"/></symbol><symbol id="s" viewBox="0 0 7 7"><path d="M3 0h1v2h1v1h2v1H5v1H4v2H3V5H2V4H0V3h2V2h1z"/></symbol></svg>
 
 <nav aria-label="Main">
   <a href="#top"><svg class="star"><use href="#s"/></svg>Ebtisam Alshehri</a>
@@ -199,17 +209,17 @@ footer small{font-size:15px;line-height:1.7}
       <use href="#s" x="372" y="84" width="42" height="42" fill="#fff"/><use href="#s" x="412" y="72" width="20" height="20" fill="#b4f03a"/>
     </g>
   </svg>
-  <div class="pod sign"><div>
+  <div class="win sign"><div><div class="title"><span class="tab"><svg class="star" aria-hidden="true"><use href="#s"/></svg>welcome.exe</span><button class="ctl" type="button" aria-expanded="true" aria-label="Show or hide this window"><svg aria-hidden="true"><use href="#ctl"/></svg></button></div><div class="body">
     <div class="glass"><h1>Ebtisam Alshehri</h1></div>
     <p><b>ML Researcher @ KAUST, MIT, &amp; Broad Institute of MIT and Harvard</b></p>
     <div class="row"><a class="btn" href="#projects">See my research</a><a class="btn alt" href="mailto:ebtisams@mit.edu">Email me</a></div>
-  </div></div>
+  </div></div></div>
 </header>
 
 <main>
 <section class="band" id="about">
   <h2>About me</h2>
-  <div class="pod bio"><div>
+  <div class="win bio"><div><div class="title"><span class="tab"><svg class="star" aria-hidden="true"><use href="#s"/></svg>readme.txt</span><button class="ctl" type="button" aria-expanded="true" aria-label="Show or hide this window"><svg aria-hidden="true"><use href="#ctl"/></svg></button></div><div class="body">
       <p class="hi">Hi, I'm Ebtisam!</p>
       <div class="cols">
       <p>I'm an AI researcher at King Abdullah University of Science and Technology (KAUST). I'm part of the Center of Excellence for Generative AI and the Image and Video Understanding Lab (IVUL), supervised by <a href="http://bernardghanem.com/">Prof. Bernard Ghanem</a>, focusing on post-training AI safety.</p>
@@ -217,14 +227,13 @@ footer small{font-size:15px;line-height:1.7}
       <p>I'm also conducting research at the Broad Institute of MIT and Harvard, Data Sciences Platform (DSP), at <a href="https://cellarium.ai">Cellarium AI Lab</a>, under the supervision of <a href="https://brain.broadinstitute.org/team/mehrtash_babadi/">Dr. Mehrtash Babadi</a> and <a href="https://www.broadinstitute.org/bios/stephen-fleming">Dr. Stephen Fleming</a>.</p>
       <p>I'm dedicated to building meaningful, human-centered AI that leaves a positive impact on the world.</p>
       </div>
-  </div></div>
-    <div class="pod focus"><div>
-      <h3>Research interests</h3>
+  </div></div></div>
+    <div class="win focus"><div><div class="title"><h3 class="tab"><svg class="star" aria-hidden="true"><use href="#s"/></svg>Research interests</h3><button class="ctl" type="button" aria-expanded="true" aria-label="Show or hide this window"><svg aria-hidden="true"><use href="#ctl"/></svg></button></div><div class="body">
       <ul class="pts">
         <li><svg class="star" aria-hidden="true"><use href="#s"/></svg><span><b>AI Safety &amp; Alignment:</b> Developing robust, aligned language and multimodal models that remain safe across adaptation and long interactions.</span></li>
         <li><svg class="star" aria-hidden="true"><use href="#s"/></svg><span><b>Human-Centered AI:</b> Designing inclusive AI systems that support human wellbeing while preserving agency and identity.</span></li>
       </ul>
-    </div></div>
+    </div></div></div>
 </section>
 
 <!-- Timeline: --s and --e count months since June 2024 (June 2024 = 0). --n is "now"; the script keeps it current. -->
@@ -299,9 +308,9 @@ footer small{font-size:15px;line-height:1.7}
     <article class="pod lead"><div>
       <a class="shot fit" href="assets/naqeeb.webp" aria-label="Open the full pipeline figure"><img src="assets/naqeeb.webp" loading="lazy" alt="Two-stage pipeline: a classifier identifies the vehicle model, then a per-model anomaly detector flags anomalies"></a>
       <div>
-        <span class="tag">F1-score 85.78%</span>
+        <span class="tag">Senior project</span>
         <h3>Anomaly Detection for Under-Vehicle Inspection Using Synthetic and Real-World Data</h3>
-        <p>Proposed a two-stage detection pipeline using EfficientNetB0 and unsupervised learning to identify contraband and structural anomalies. Curated a novel dataset of annotated undercarriage imagery, significantly outperforming manual inspection methods.</p>
+        <p>Proposed a two-stage detection pipeline using EfficientNetB0 and unsupervised learning to identify contraband and structural anomalies. Curated a novel dataset of annotated undercarriage imagery, achieving an <b>F1-score of 85.78%</b> and significantly outperforming manual inspection methods.</p>
         <p><a class="btn" href="https://github.com/Naqeeb-Platform/Naqeeb" target="_blank" rel="noopener noreferrer">Code + dataset</a></p>
       </div>
     </div></article>
@@ -372,6 +381,9 @@ footer small{font-size:15px;line-height:1.7}
     bubble.classList.add('on'); shownAt=performance.now();
     clearTimeout(hide); hide=setTimeout(()=>bubble.classList.remove('on'),7000);
   };
+  // The window buttons roll a window up to its title bar, and back down
+  document.querySelectorAll('.ctl').forEach(b=>b.onclick=()=>{
+    const body=b.parentElement.nextElementSibling; body.hidden=!body.hidden; b.setAttribute('aria-expanded',!body.hidden)});
   // Click the character for a lap around the sky and a quote
   const fly=$('.fly');
   fly.onclick=e=>{e.stopPropagation();fly.classList.remove('zoom');fly.offsetWidth;fly.classList.add('zoom');
